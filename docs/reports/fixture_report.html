@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>qwerty 代码质量分析报告</title>
+<style>
+:root { --error:#e5484d; --warning:#f5a623; --info:#3b82f6;
+        --bg:#f6f7f9; --card:#ffffff; --text:#1f2329; --muted:#8a919c;
+        --border:#e6e8eb; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+       background: var(--bg); color: var(--text); padding: 32px; line-height: 1.6; }
+.wrap { max-width: 960px; margin: 0 auto; }
+h1 { font-size: 22px; font-weight: 600; margin-bottom: 4px; }
+.sub { color: var(--muted); font-size: 13px; margin-bottom: 24px; }
+.cards { display: flex; gap: 16px; margin-bottom: 28px; flex-wrap: wrap; }
+.card { background: var(--card); border: 1px solid var(--border);
+        border-radius: 12px; padding: 16px 22px; min-width: 150px; }
+.card .num { font-size: 30px; font-weight: 700; }
+.card .label { font-size: 12px; color: var(--muted); }
+.card.error .num { color: var(--error); }
+.card.warning .num { color: var(--warning); }
+.card.info .num { color: var(--info); }
+section { background: var(--card); border: 1px solid var(--border);
+          border-radius: 12px; padding: 22px; margin-bottom: 24px; }
+section h2 { font-size: 16px; font-weight: 600; margin-bottom: 16px; }
+.bar-row { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.bar-name { width: 180px; font-size: 13px; flex-shrink: 0; }
+.bar-track { flex: 1; height: 18px; background: #f0f1f3; border-radius: 6px;
+             overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 6px; }
+.bar-count { width: 40px; text-align: right; font-size: 12px; color: var(--muted); }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border);
+         vertical-align: top; }
+th { color: var(--muted); font-weight: 500; font-size: 12px; }
+.badge { display: inline-block; padding: 1px 8px; border-radius: 20px;
+         font-size: 11px; color: #fff; }
+.badge.error { background: var(--error); }
+.badge.warning { background: var(--warning); }
+.badge.info { background: var(--info); }
+code.snip { font-family: "SF Mono", Consolas, monospace; font-size: 12px;
+            background: #f4f5f7; padding: 1px 6px; border-radius: 4px;
+            color: #444; }
+.mono { font-family: "SF Mono", Consolas, monospace; font-size: 12px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>qwerty 代码质量分析报告</h1>
+  <div class="sub">基于 Python AST 的静态分析 · 扫描 1 个文件</div>
+
+  <div class="cards">
+    <div class="card"><div class="num">25</div><div class="label">问题总数</div></div>
+    <div class="card error"><div class="num">2</div><div class="label">错误</div></div>
+    <div class="card warning"><div class="num">5</div><div class="label">警告</div></div>
+    <div class="card info"><div class="num">18</div><div class="label">提示</div></div>
+  </div>
+
+  <section>
+    <h2>各规则问题分布</h2>
+    <div class="bar-row"><div class="bar-name">魔法数字</div><div class="bar-track"><div class="bar-fill" style="width:75%;background:#3b82f6;"></div></div><div class="bar-count">6</div></div>
+<div class="bar-row"><div class="bar-name">危险调用</div><div class="bar-track"><div class="bar-fill" style="width:25%;background:#e5484d;"></div></div><div class="bar-count">2</div></div>
+<div class="bar-row"><div class="bar-name">未用导入</div><div class="bar-track"><div class="bar-fill" style="width:25%;background:#f5a623;"></div></div><div class="bar-count">2</div></div>
+<div class="bar-row"><div class="bar-name">未用变量</div><div class="bar-track"><div class="bar-fill" style="width:12%;background:#3b82f6;"></div></div><div class="bar-count">1</div></div>
+<div class="bar-row"><div class="bar-name">命名规范</div><div class="bar-track"><div class="bar-fill" style="width:38%;background:#3b82f6;"></div></div><div class="bar-count">3</div></div>
+<div class="bar-row"><div class="bar-name">重复代码</div><div class="bar-track"><div class="bar-fill" style="width:12%;background:#f5a623;"></div></div><div class="bar-count">1</div></div>
+<div class="bar-row"><div class="bar-name">参数过多</div><div class="bar-track"><div class="bar-fill" style="width:12%;background:#f5a623;"></div></div><div class="bar-count">1</div></div>
+<div class="bar-row"><div class="bar-name">缺少文档字符串</div><div class="bar-track"><div class="bar-fill" style="width:100%;background:#3b82f6;"></div></div><div class="bar-count">8</div></div>
+<div class="bar-row"><div class="bar-name">宽泛异常捕获</div><div class="bar-track"><div class="bar-fill" style="width:12%;background:#f5a623;"></div></div><div class="bar-count">1</div></div>
+  </section>
+
+  <section>
+    <h2>问题明细</h2>
+    <table>
+      <thead><tr><th>级别</th><th>规则</th><th>位置</th><th>说明</th><th>代码</th></tr></thead>
+      <tbody><tr><td><span class="badge info">提示</span></td><td>魔法数字</td><td class='mono'>tests/fixtures/sample_bad.py:29</td><td>疑似魔法数字 42，建议提取为具名常量</td><td><code class='snip'>unused_local = 42</code></td></tr>
+<tr><td><span class="badge info">提示</span></td><td>魔法数字</td><td class='mono'>tests/fixtures/sample_bad.py:16</td><td>疑似魔法数字 10，建议提取为具名常量</td><td><code class='snip'>for i in range(10):</code></td></tr>
+<tr><td><span class="badge info">提示</span></td><td>魔法数字</td><td class='mono'>tests/fixtures/sample_bad.py:18</td><td>疑似魔法数字 1000，建议提取为具名常量</td><td><code class='snip'>while y &lt; 1000:</code></td></tr>
+<tr><td><span class="badge info">提示</span></td><td>魔法数字</td><td class='mono'>tests/fixtures/sample_bad.py:11</td><td>疑似魔法数字 3.14159，建议提取为具名常量</td><td><code class='snip'>y = x * 3.14159</code></td></tr>
+<tr><td><span class="badge info">提示</span></td><td>魔法数字</td><td class='mono'>tests/fixtures/sample_bad.py:12</td><td>疑似魔法数字 50，建议提取为具名常量</td><td><code class='snip'>elif x &gt; 50:</code></td></tr>
+<tr><td><span class="badge info">提示</span></td><td>魔法数字</td><td class='mono'>tests/fixtures/sample_bad.py:19</td><td>疑似魔法数字 1.5，建议提取为具名常量</td><td><code class='snip'>y = y * 1.5</code></td></tr>
+<tr><td><span class="badge error">错误</span></td><td>危险调用</td><td class='mono'>tests/fixtures/sample_bad.py:30</td><td>存在 shell 命令调用 os.system()，可能造成命令注入风险</td><td><code class='snip'>os.system(cmd)</code></td></tr>
+<tr><td><span class="badge error">错误</span></td><td>危险调用</td><td class='mono'>tests/fixtures/sample_bad.py:31</td><td>存在动态代码执行调用 exec()，可能造成代码注入风险</td><td><code class='snip'>exec(&quot;print(&#x27;hello&#x27;)&quot;)</code></td></tr>
+<tr><td><span class="badge warning">警告</span></td><td>未用导入</td><td class='mono'>tests/fixtures/sample_bad.py:4</td><td>导入「sys」未被使用</td><td><code class='snip'>import sys</code></td></tr>
+<tr><td><span class="badge warning">警告</span></td><td>未用导入</td><td class='mono'>tests/fixtures/sample_bad.py:5</td><td>导入「json」未被使用</td><td><code class='snip'>import json as unused_json</code></td></tr>
+<tr><td><span class="badge info">提示</span></td><td>未用变量</td><td class='mono'>tests/fixtures/sample_bad.py:29</td><td>局部变量「unused_local」被赋值但从未使用</td><td><code class='snip'>unused_local = 42</code></td></tr>
+<tr><td><span class="badge info">提示</span></td><td>命名规范</td><td class='mono'>tests/fixtures/sample_bad.py:8</td><td>函数名「badFunction」不符合 snake_case 命名规范</td><td><code class='snip'>def badFunction(x):</code></td></tr>
+<tr><td><span class="badge info">提示</span></td><td>命名规范</td><td class='mono'>tests/fixtures/sample_bad.py:49</td><td>类名「badclass」不符合 CapWords 命名规范</td><td><code class='snip'>class badclass:</code></td></tr>
+<tr><td><span class="badge info">提示</span></td><td>命名规范</td><td class='mono'>tests/fixtures/sample_bad.py:50</td><td>函数名「MethodName」不符合 snake_case 命名规范</td><td><code class='snip'>def MethodName(self):</code></td></tr>
+<tr><td><span class="badge warning">警告</span></td><td>重复代码</td><td class='mono'>tests/fixtures/sample_bad.py:42</td><td>函数「duplicate_b」与「duplicate_a」代码重复（重复组：duplicate_a, duplicate_b）</td><td><code class='snip'>def duplicate_b(items):</code></td></tr>
+<tr><td><span class="badge warning">警告</span></td><td>参数过多</td><td class='mono'>tests/fixtures/sample_bad.py:54</td><td>函数「too_many_args_function」有 6 个参数，超过阈值 5，建议用配置对象或数据类封装</td><td><code class='snip'>def too_many_args_function(a, b, c, d, e, f):</code></td></tr>
+<tr><td><span class="badge info">提示</span></td><td>缺少文档字符串</td><td class='mono'>tests/fixtures/sample_bad.py:35</td><td>函数「duplicate_a」缺少文档字符串，建议说明功能与参数</td><td><code class='snip'>def duplicate_a(items):</code></td></tr>
+<tr><td><span class="badge info">提示</span></td><td>缺少文档字符串</td><td class='mono'>tests/fixtures/sample_bad.py:42</td><td>函数「duplicate_b」缺少文档字符串，建议说明功能与参数</td><td><code class='snip'>def duplicate_b(items):</code></td></tr>
+<tr><td><span class="badge info">提示</span></td><td>缺少文档字符串</td><td class='mono'>tests/fixtures/sample_bad.py:49</td><td>类「badclass」缺少文档字符串，建议说明功能与参数</td><td><code class='snip'>class badclass:</code></td></tr>
+<tr><td><span class="badge info">提示</span></td><td>缺少文档字符串</td><td class='mono'>tests/fixtures/sample_bad.py:59</td><td>函数「no_docstring_function」缺少文档字符串，建议说明功能与参数</td><td><code class='snip'>def no_docstring_function(a, b):</code></td></tr>
+<tr><td><span class="badge info">提示</span></td><td>缺少文档字符串</td><td class='mono'>tests/fixtures/sample_bad.py:63</td><td>类「NoDocstringClass」缺少文档字符串，建议说明功能与参数</td><td><code class='snip'>class NoDocstringClass:</code></td></tr>
+<tr><td><span class="badge info">提示</span></td><td>缺少文档字符串</td><td class='mono'>tests/fixtures/sample_bad.py:68</td><td>函数「risky_division」缺少文档字符串，建议说明功能与参数</td><td><code class='snip'>def risky_division(a, b):</code></td></tr>
+<tr><td><span class="badge info">提示</span></td><td>缺少文档字符串</td><td class='mono'>tests/fixtures/sample_bad.py:50</td><td>函数「MethodName」缺少文档字符串，建议说明功能与参数</td><td><code class='snip'>def MethodName(self):</code></td></tr>
+<tr><td><span class="badge info">提示</span></td><td>缺少文档字符串</td><td class='mono'>tests/fixtures/sample_bad.py:64</td><td>函数「some_method」缺少文档字符串，建议说明功能与参数</td><td><code class='snip'>def some_method(self):</code></td></tr>
+<tr><td><span class="badge warning">警告</span></td><td>宽泛异常捕获</td><td class='mono'>tests/fixtures/sample_bad.py:71</td><td>使用了裸 except，会吞掉包括 KeyboardInterrupt/SystemExit 在内的所有异常，建议捕获具体异常类型</td><td><code class='snip'>except:</code></td></tr></tbody>
+    </table>
+  </section>
+</div>
+</body>
+</html>
