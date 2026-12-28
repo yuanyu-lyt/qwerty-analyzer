@@ -75,5 +75,10 @@ class TestTooManyArguments(RuleTestBase):
         self.assert_rule_found("maintainability/too-many-arguments")
 
 
+class TestMissingDocstring(RuleTestBase):
+    def test_missing_docstring(self):
+        self.assert_rule_found("style/missing-docstring")
+
+
 if __name__ == "__main__":
     unittest.main()

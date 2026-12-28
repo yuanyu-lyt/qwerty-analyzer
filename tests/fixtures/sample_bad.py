@@ -54,3 +54,12 @@ class badclass:
 def too_many_args_function(a, b, c, d, e, f):
     """参数过多的函数示例（6 个参数）。"""
     return a + b + c + d + e + f
+
+
+def no_docstring_function(a, b):
+    return a + b
+
+
+class NoDocstringClass:
+    def some_method(self):
+        return 1
