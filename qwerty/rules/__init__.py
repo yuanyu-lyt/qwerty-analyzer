@@ -12,6 +12,7 @@ from .naming import NamingRule
 from .unsafe_calls import UnsafeCallsRule
 from .unused_imports import UnusedImportsRule
 from .unused_variables import UnusedVariablesRule
+from .too_many_args import TooManyArgumentsRule
 
 ALL_RULES: list[type[Rule]] = [
     CyclomaticComplexityRule,
@@ -23,6 +24,7 @@ ALL_RULES: list[type[Rule]] = [
     UnusedVariablesRule,
     NamingRule,
     DuplicateCodeRule,
+    TooManyArgumentsRule,
 ]
 
 __all__ = [
@@ -37,4 +39,5 @@ __all__ = [
     "UnusedVariablesRule",
     "NamingRule",
     "DuplicateCodeRule",
+    "TooManyArgumentsRule",
 ]

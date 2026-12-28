@@ -70,5 +70,10 @@ class TestDuplicateCode(RuleTestBase):
         self.assert_rule_found("maintainability/duplicate-code")
 
 
+class TestTooManyArguments(RuleTestBase):
+    def test_too_many_arguments(self):
+        self.assert_rule_found("maintainability/too-many-arguments")
+
+
 if __name__ == "__main__":
     unittest.main()

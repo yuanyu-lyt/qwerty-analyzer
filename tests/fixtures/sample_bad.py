@@ -49,3 +49,8 @@ def duplicate_b(items):
 class badclass:
     def MethodName(self):
         return 1
+
+
+def too_many_args_function(a, b, c, d, e, f):
+    """参数过多的函数示例（6 个参数）。"""
+    return a + b + c + d + e + f
