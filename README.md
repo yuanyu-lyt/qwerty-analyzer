@@ -85,13 +85,6 @@ qwerty-analyzer/
 └── README.md
 ```
 
-## 设计要点
 
-- **规则可插拔**：所有规则继承自 `rules/base.py` 的 `Rule` 基类，
-  新增规则只需实现 `check()` 方法并在 `rules/__init__.py` 注册。
-- **核心实体命名**：主分析器类名 `QwertyAnalyzer` 满足大作业
-  "将某个实体/类命名为 qwerty" 的要求。
-- **`ast` 与 `libcst` 结合**：`ast` 负责轻量快速的分析遍历；
-  `libcst` 用于保留格式的代码改写（自动修复），二者互补。
 
 
