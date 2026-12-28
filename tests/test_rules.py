@@ -80,5 +80,10 @@ class TestMissingDocstring(RuleTestBase):
         self.assert_rule_found("style/missing-docstring")
 
 
+class TestBareExcept(RuleTestBase):
+    def test_bare_except(self):
+        self.assert_rule_found("robustness/bare-except")
+
+
 if __name__ == "__main__":
     unittest.main()

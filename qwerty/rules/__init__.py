@@ -14,6 +14,7 @@ from .unused_imports import UnusedImportsRule
 from .unused_variables import UnusedVariablesRule
 from .too_many_args import TooManyArgumentsRule
 from .missing_docstring import MissingDocstringRule
+from .bare_except import BareExceptRule
 
 ALL_RULES: list[type[Rule]] = [
     CyclomaticComplexityRule,
@@ -27,6 +28,7 @@ ALL_RULES: list[type[Rule]] = [
     DuplicateCodeRule,
     TooManyArgumentsRule,
     MissingDocstringRule,
+    BareExceptRule,
 ]
 
 __all__ = [
@@ -43,4 +45,5 @@ __all__ = [
     "DuplicateCodeRule",
     "TooManyArgumentsRule",
     "MissingDocstringRule",
+    "BareExceptRule",
 ]

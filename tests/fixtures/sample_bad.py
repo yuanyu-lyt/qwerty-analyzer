@@ -63,3 +63,10 @@ def no_docstring_function(a, b):
 class NoDocstringClass:
     def some_method(self):
         return 1
+
+
+def risky_division(a, b):
+    try:
+        return a / b
+    except:
+        return None
