@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qwerty-analyzer"
+version = "1.0.0"
+description = "基于 Python AST 的代码质量静态分析工具"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = []
+
+[project.optional-dependencies]
+fix = ["libcst>=1.0.0"]
+
+[project.scripts]
+qwerty = "qwerty.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["qwerty*"]
