@@ -62,9 +62,9 @@ qwerty-analyzer/
 │   ├── analyzer.py          # 核心分析器 QwertyAnalyzer
 │   ├── ast_utils.py         # AST 遍历与复杂度度量
 │   ├── models.py            # 数据模型（Issue / Report / Severity）
-│   ├── fixer.py             # libcst 自动修复（可选）
+│   ├── fixer.py             # libcst 自动修复
 │   ├── cli.py               # 命令行入口
-│   ├── rules/               # 检测规则（可插拔）
+│   ├── rules/               # 检测规则
 │   │   ├── base.py
 │   │   ├── complexity.py    # 圈复杂度 + 认知复杂度
 │   │   ├── long_function.py
@@ -94,9 +94,4 @@ qwerty-analyzer/
 - **`ast` 与 `libcst` 结合**：`ast` 负责轻量快速的分析遍历；
   `libcst` 用于保留格式的代码改写（自动修复），二者互补。
 
-## 组员分工（建议）
 
-| 组员 | 职责 |
-|---|---|
-| 组长 A | `ast_utils.py`、`analyzer.py`、复杂度/过长函数/危险调用规则、CLI |
-| 组员 B | 魔法数字/未用导入/未用变量/命名规范/重复代码规则、报告输出、测试与文档 |
